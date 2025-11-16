@@ -1,0 +1,17 @@
+# Docker files
+*.log
+*.pid
+*.sock
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Vagrant
+.vagrant/
+
+# Ansible cache
+*.retry
+
+# Ignore Docker volumes
+volumes/

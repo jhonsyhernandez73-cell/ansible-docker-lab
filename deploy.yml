@@ -1,0 +1,24 @@
+---
+- name: Deploy basic web server
+  hosts: docker_nodes
+  become: yes
+  tasks:
+    - name: Update package cache
+      apt:
+        update_cache: yes
+
+    - name: Install Apache web server
+      apt:
+        name: apache2
+        state: present
+
+    - name: Ensure Apache is running
+      service:
+        name: apache2
+        state: started
+        enabled: yes
+
+    - name: Create custom index.html
+      copy:
+        dest: /var/www/html/index.html
+        content: "<meta charset='UTF-8'><h1>Servidor desplegado con Ansible 🚀</h1>"
